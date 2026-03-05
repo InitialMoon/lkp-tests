@@ -4,3 +4,16 @@ bin/event/wakeup
 deploy
 Gemfile.lock
 update
+
+# 忽略编译生成的二进制文件
+bin/gzip-*
+bin/**/*.o
+
+# 忽略临时包目录
+tmp-pkg/
+
+# 忽略bpfcc-tools的包目录
+programs/bpfcc-tools/pkg/
+
+# 忽略临时主机配置文件
+hosts/node*
