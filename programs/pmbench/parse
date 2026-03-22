@@ -126,7 +126,13 @@ unless latencies.empty?
 end
 
 puts "throughput.aps: #{throughputs.sum}"
-puts "throughput.std_dev%: #{throughputs.standard_deviation * 100 / throughputs.average}"
+throughput_stddev_percent =
+  if throughputs.many? && !throughputs.average.zero?
+    throughputs.standard_deviation * 100 / throughputs.average
+  else
+    0
+  end
+puts "throughput.std_dev%: #{throughput_stddev_percent}"
 
 unless init_times.empty?
   init_time_avg = init_times.sum / init_times.length
